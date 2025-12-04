@@ -1,0 +1,141 @@
+/* --- ULTRA BLUE THEME VARIABLES --- */
+:root {
+    --neon-cyan: #00f3ff;
+    --neon-blue: #0066ff;
+    --deep-indigo: #1a0b2e;
+    --hologram-white: rgba(220, 240, 255, 0.9);
+    --bg-dark: #02040a;
+    --glass: rgba(5, 15, 30, 0.9);
+    --border: rgba(0, 243, 255, 0.3);
+    --flux-core: #ffffff;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--hologram-white);
+    font-family: 'Rajdhani', sans-serif;
+    overflow: hidden;
+    margin: 0;
+    height: 100vh;
+    user-select: none;
+}
+
+/* TYPOGRAPHY */
+.font-header { font-family: 'Orbitron', sans-serif; }
+.font-mono { font-family: 'Share Tech Mono', monospace; }
+
+/* CANVAS BACKGROUND */
+#warp-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    filter: blur(1px) brightness(0.8);
+}
+
+/* UI OVERLAYS */
+.scanlines {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(0deg, rgba(0, 100, 255, 0.05), rgba(0, 100, 255, 0.05) 1px, transparent 1px, transparent 3px);
+    pointer-events: none; z-index: 10;
+}
+
+.vignette {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle, transparent 40%, #000 130%);
+    pointer-events: none; z-index: 11;
+}
+
+/* BOOT SCREEN */
+#boot-screen {
+    position: fixed; inset: 0;
+    background: #000;
+    z-index: 9999;
+    padding: 40px;
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--neon-cyan);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+.boot-line { opacity: 0; animation: fadeIn 0.1s forwards; }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* MAIN HUD INTERFACE */
+.hud-wrapper {
+    position: relative;
+    z-index: 20;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 1s ease-in;
+}
+
+.glass-panel {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    box-shadow: 
+        0 0 20px rgba(0, 243, 255, 0.15), 
+        inset 0 0 30px rgba(0, 100, 255, 0.1);
+    position: relative;
+}
+
+/* Holographic Corners */
+.glass-panel::after {
+    content: ''; position: absolute;
+    top: -1px; left: -1px; right: -1px; bottom: -1px;
+    background: 
+        linear-gradient(90deg, var(--neon-cyan) 2px, transparent 2px) top left / 20px 20px no-repeat,
+        linear-gradient(0deg, var(--neon-cyan) 2px, transparent 2px) top left / 20px 20px no-repeat,
+        linear-gradient(90deg, var(--neon-cyan) 2px, transparent 2px) bottom right / 20px 20px no-repeat,
+        linear-gradient(0deg, var(--neon-cyan) 2px, transparent 2px) bottom right / 20px 20px no-repeat;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* MICROPHONE PULSE */
+.mic-active {
+    animation: micPulse 1.5s infinite;
+    background: var(--neon-cyan) !important;
+    color: black !important;
+    box-shadow: 0 0 30px var(--neon-cyan);
+}
+@keyframes micPulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 243, 255, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(0, 243, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 243, 255, 0); }
+}
+
+/* TEXT INPUT STYLING */
+.cmd-input {
+    background: rgba(0, 20, 40, 0.8);
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-cyan);
+    font-family: 'Share Tech Mono';
+    letter-spacing: 1px;
+    transition: all 0.3s;
+}
+.cmd-input:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+    background: rgba(0, 30, 60, 0.9);
+}
+.cmd-input::placeholder { color: rgba(0, 243, 255, 0.3); }
+
+/* GLITCH & UTILS */
+.glow-text { text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-blue); }
+.blink { animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+.clickable:active { transform: scale(0.98); }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--neon-cyan); }
+::-webkit-scrollbar-track { background: #000; }
